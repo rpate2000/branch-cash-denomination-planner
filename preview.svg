@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="320" viewBox="0 0 760 320" role="img" aria-labelledby="t d">
+<title id="t">Branch cash denomination reservation</title><desc id="d">A 45-note reserve raises critical fulfillment from 31,927 to 127,976 notes while total fills remain 380,880 notes in the synthetic demonstration.</desc>
+<defs><pattern id="teal" width="8" height="6" patternUnits="userSpaceOnUse"><path fill="#075b56" d="M0 0h7v6H0z"/></pattern><pattern id="plum" width="8" height="6" patternUnits="userSpaceOnUse"><path fill="#632951" d="M0 0h7v6H0z"/></pattern></defs>
+<rect width="760" height="320" fill="#eaf4f3"/><path d="M29 31H731" stroke="#075b56" stroke-width="7"/>
+<g font-family="sans-serif" fill="#152d33"><text x="29" y="84" font-size="35" font-weight="bold">Which notes should we hold back?</text><text x="29" y="117" font-size="18">Synthetic scenario · same inventory, different allocation</text><text x="29" y="168" font-size="17">Arrival order</text><text x="29" y="223" font-size="17">45-note reserve</text><text x="170" y="273" font-size="14">Routine: teal · critical: plum · ending stock: white</text><text x="174" y="294" font-size="15">Total filled stays at 380,880 notes.</text></g>
+<rect x="170" y="146" width="490" height="27" fill="white" stroke="#075b56"/><rect x="170" y="146" width="393.5" height="27" fill="url(#teal)"/><rect x="563.5" y="146" width="36" height="27" fill="url(#plum)"/>
+<rect x="170" y="201" width="490" height="27" fill="white" stroke="#075b56"/><rect x="170" y="201" width="285.2" height="27" fill="url(#teal)"/><rect x="455.2" y="201" width="144.3" height="27" fill="url(#plum)"/>
+</svg>

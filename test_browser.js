@@ -1,0 +1,18 @@
+const assert=require('node:assert/strict');
+const {chromium}=require('playwright'),{pathToFileURL}=require('node:url'),{readFile}=require('node:fs/promises'),{resolve}=require('node:path');
+(async()=>{const b=await chromium.launch({executablePath:process.env.CHROMIUM||'/usr/bin/chromium',args:['--no-sandbox','--disable-gpu']});
+try{const p=await b.newPage({reducedMotion:'reduce',acceptDownloads:true});const errors=[];p.on('pageerror',e=>errors.push(String(e)));
+for(const width of [320,390,1440]){ await p.setViewportSize({width,height:900});
+ await p.goto(process.env.DEMO_URL||pathToFileURL(resolve('index.html')).href);await p.getByRole('heading',{name:'What changed?'}).waitFor();
+ assert.match(await p.locator('#delta').innerText(),/31,927/);
+ await p.selectOption('#reserve','45');assert.match(await p.locator('#delta').innerText(),/127,976/);
+ await p.selectOption('#region','1');assert.match(await p.locator('#delta').innerText(),/Region \(scope\)/);
+ const csvWait=p.waitForEvent('download');await p.getByRole('button',{name:'Download scenario CSV'}).click();const csv=await readFile(await (await csvWait).path(),'utf8');
+ const expected=await p.evaluate(()=>evaluate(GROUPS,{region:1,season:-1,denom:-1,reserve:45,supply:100,surge:100}).rows);
+ assert.deepEqual(csv.split('\n').slice(1).map(r=>r.split(',').map(Number)),expected.map(Object.values));
+ for(const [i,r] of expected.entries()) assert.match(await p.locator('.numbers').nth(i).innerText(),new RegExp(r.filledCritical.toLocaleString('en-CA')));
+ await p.locator('#reset').focus();await p.keyboard.press('Enter');
+ assert.match(await p.locator('#delta').innerText(),/Reset to baseline.*31,927/);
+ assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width);
+ assert.deepEqual(errors,[]);
+}}finally{await b.close()}console.log('Chromium: three viewports, baseline, two combined controls, chart/CSV parity and keyboard reset passed');})().catch(e=>{console.error(e);process.exit(1)});
